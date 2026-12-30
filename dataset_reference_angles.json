@@ -1,0 +1,814 @@
+{
+  "mountain_pose": {
+    "ang_left_elbow": {
+      "min": 4.9,
+      "max": 289.2,
+      "ideal": 147.1,
+      "std": 48.9,
+      "n": 136
+    },
+    "ang_right_elbow": {
+      "min": 2.5,
+      "max": 288.6,
+      "ideal": 145.5,
+      "std": 49.2,
+      "n": 136
+    },
+    "ang_left_shoulder": {
+      "min": 0,
+      "max": 99.5,
+      "ideal": 27.3,
+      "std": 20.9,
+      "n": 136
+    },
+    "ang_right_shoulder": {
+      "min": 0,
+      "max": 100.4,
+      "ideal": 27.5,
+      "std": 21.2,
+      "n": 136
+    },
+    "ang_left_hip": {
+      "min": 99.8,
+      "max": 239.0,
+      "ideal": 169.4,
+      "std": 19.8,
+      "n": 136
+    },
+    "ang_right_hip": {
+      "min": 89.3,
+      "max": 248.7,
+      "ideal": 169.0,
+      "std": 23.9,
+      "n": 136
+    },
+    "ang_left_knee": {
+      "min": 88.4,
+      "max": 251.5,
+      "ideal": 169.9,
+      "std": 24.6,
+      "n": 136
+    },
+    "ang_right_knee": {
+      "min": 78.2,
+      "max": 261.1,
+      "ideal": 169.6,
+      "std": 28.6,
+      "n": 136
+    }
+  },
+  "tree_pose": {
+    "ang_left_elbow": {
+      "min": 0,
+      "max": 267.9,
+      "ideal": 106.7,
+      "std": 56.5,
+      "n": 132
+    },
+    "ang_right_elbow": {
+      "min": 0,
+      "max": 265.2,
+      "ideal": 104.5,
+      "std": 56.3,
+      "n": 132
+    },
+    "ang_left_shoulder": {
+      "min": 0,
+      "max": 300.6,
+      "ideal": 114.8,
+      "std": 66.3,
+      "n": 132
+    },
+    "ang_right_shoulder": {
+      "min": 0,
+      "max": 301.1,
+      "ideal": 115.3,
+      "std": 66.3,
+      "n": 132
+    },
+    "ang_left_hip": {
+      "min": 48.9,
+      "max": 247.0,
+      "ideal": 148.0,
+      "std": 31.6,
+      "n": 132
+    },
+    "ang_right_hip": {
+      "min": 43.8,
+      "max": 245.5,
+      "ideal": 144.6,
+      "std": 32.3,
+      "n": 132
+    },
+    "ang_left_knee": {
+      "min": 0,
+      "max": 305.2,
+      "ideal": 110.4,
+      "std": 69.9,
+      "n": 132
+    },
+    "ang_right_knee": {
+      "min": 0,
+      "max": 300.9,
+      "ideal": 109.0,
+      "std": 68.7,
+      "n": 132
+    }
+  },
+  "warrior_1": {
+    "ang_left_elbow": {
+      "min": 72.9,
+      "max": 235.0,
+      "ideal": 153.9,
+      "std": 24.4,
+      "n": 136
+    },
+    "ang_right_elbow": {
+      "min": 84.9,
+      "max": 229.1,
+      "ideal": 157.0,
+      "std": 20.8,
+      "n": 136
+    },
+    "ang_left_shoulder": {
+      "min": 19.9,
+      "max": 271.8,
+      "ideal": 145.9,
+      "std": 42.4,
+      "n": 136
+    },
+    "ang_right_shoulder": {
+      "min": 37.5,
+      "max": 264.0,
+      "ideal": 150.8,
+      "std": 37.3,
+      "n": 136
+    },
+    "ang_left_hip": {
+      "min": 35.8,
+      "max": 192.5,
+      "ideal": 114.1,
+      "std": 23.3,
+      "n": 136
+    },
+    "ang_right_hip": {
+      "min": 41.1,
+      "max": 178.9,
+      "ideal": 110.0,
+      "std": 19.6,
+      "n": 136
+    },
+    "ang_left_knee": {
+      "min": 25.5,
+      "max": 249.1,
+      "ideal": 137.3,
+      "std": 36.7,
+      "n": 136
+    },
+    "ang_right_knee": {
+      "min": 35.3,
+      "max": 247.3,
+      "ideal": 141.3,
+      "std": 34.4,
+      "n": 136
+    }
+  },
+  "warrior_2": {
+    "ang_left_elbow": {
+      "min": 110.3,
+      "max": 232.3,
+      "ideal": 171.3,
+      "std": 16.4,
+      "n": 146
+    },
+    "ang_right_elbow": {
+      "min": 112.8,
+      "max": 229.9,
+      "ideal": 171.4,
+      "std": 15.4,
+      "n": 146
+    },
+    "ang_left_shoulder": {
+      "min": 31.5,
+      "max": 158.8,
+      "ideal": 95.2,
+      "std": 17.5,
+      "n": 146
+    },
+    "ang_right_shoulder": {
+      "min": 41.5,
+      "max": 155.9,
+      "ideal": 98.7,
+      "std": 14.9,
+      "n": 146
+    },
+    "ang_left_hip": {
+      "min": 49.9,
+      "max": 197.7,
+      "ideal": 123.8,
+      "std": 21.6,
+      "n": 146
+    },
+    "ang_right_hip": {
+      "min": 38.9,
+      "max": 190.6,
+      "ideal": 114.8,
+      "std": 22.3,
+      "n": 146
+    },
+    "ang_left_knee": {
+      "min": 51.3,
+      "max": 252.9,
+      "ideal": 152.1,
+      "std": 32.3,
+      "n": 146
+    },
+    "ang_right_knee": {
+      "min": 35.3,
+      "max": 234.8,
+      "ideal": 135.1,
+      "std": 31.9,
+      "n": 146
+    }
+  },
+  "triangle_pose": {
+    "ang_left_elbow": {
+      "min": 101.8,
+      "max": 231.1,
+      "ideal": 166.5,
+      "std": 17.9,
+      "n": 147
+    },
+    "ang_right_elbow": {
+      "min": 104.5,
+      "max": 226.6,
+      "ideal": 165.5,
+      "std": 16.4,
+      "n": 147
+    },
+    "ang_left_shoulder": {
+      "min": 29.5,
+      "max": 176.8,
+      "ideal": 103.2,
+      "std": 21.5,
+      "n": 147
+    },
+    "ang_right_shoulder": {
+      "min": 24.9,
+      "max": 175.6,
+      "ideal": 100.3,
+      "std": 22.1,
+      "n": 147
+    },
+    "ang_left_hip": {
+      "min": 0,
+      "max": 263.2,
+      "ideal": 117.9,
+      "std": 50.2,
+      "n": 147
+    },
+    "ang_right_hip": {
+      "min": 0,
+      "max": 240.8,
+      "ideal": 91.6,
+      "std": 51.7,
+      "n": 147
+    },
+    "ang_left_knee": {
+      "min": 118.6,
+      "max": 219.4,
+      "ideal": 169.0,
+      "std": 12.2,
+      "n": 147
+    },
+    "ang_right_knee": {
+      "min": 118.4,
+      "max": 221.3,
+      "ideal": 169.9,
+      "std": 12.6,
+      "n": 147
+    }
+  },
+  "downward_dog": {
+    "ang_left_elbow": {
+      "min": 108.1,
+      "max": 222.4,
+      "ideal": 165.2,
+      "std": 14.9,
+      "n": 147
+    },
+    "ang_right_elbow": {
+      "min": 126.1,
+      "max": 203.8,
+      "ideal": 165.0,
+      "std": 7.5,
+      "n": 147
+    },
+    "ang_left_shoulder": {
+      "min": 105.3,
+      "max": 231.0,
+      "ideal": 168.2,
+      "std": 17.1,
+      "n": 147
+    },
+    "ang_right_shoulder": {
+      "min": 112.7,
+      "max": 224.3,
+      "ideal": 168.5,
+      "std": 14.3,
+      "n": 147
+    },
+    "ang_left_hip": {
+      "min": 0,
+      "max": 120.9,
+      "ideal": 60.0,
+      "std": 16.3,
+      "n": 147
+    },
+    "ang_right_hip": {
+      "min": 0,
+      "max": 128.4,
+      "ideal": 62.6,
+      "std": 18.3,
+      "n": 147
+    },
+    "ang_left_knee": {
+      "min": 118.6,
+      "max": 231.0,
+      "ideal": 174.8,
+      "std": 14.5,
+      "n": 147
+    },
+    "ang_right_knee": {
+      "min": 123.4,
+      "max": 225.8,
+      "ideal": 174.6,
+      "std": 12.5,
+      "n": 147
+    }
+  },
+  "ardha_chandrasana": {
+    "ang_left_elbow": {
+      "min": 100.0,
+      "max": 230.6,
+      "ideal": 165.3,
+      "std": 18.1,
+      "n": 146
+    },
+    "ang_right_elbow": {
+      "min": 96.8,
+      "max": 234.9,
+      "ideal": 165.8,
+      "std": 19.6,
+      "n": 146
+    },
+    "ang_left_shoulder": {
+      "min": 22.9,
+      "max": 170.1,
+      "ideal": 96.5,
+      "std": 21.4,
+      "n": 146
+    },
+    "ang_right_shoulder": {
+      "min": 23.5,
+      "max": 169.1,
+      "ideal": 96.3,
+      "std": 21.1,
+      "n": 146
+    },
+    "ang_left_hip": {
+      "min": 0,
+      "max": 265.4,
+      "ideal": 124.6,
+      "std": 48.3,
+      "n": 146
+    },
+    "ang_right_hip": {
+      "min": 0,
+      "max": 252.9,
+      "ideal": 115.2,
+      "std": 47.1,
+      "n": 146
+    },
+    "ang_left_knee": {
+      "min": 121.0,
+      "max": 223.5,
+      "ideal": 172.3,
+      "std": 12.5,
+      "n": 146
+    },
+    "ang_right_knee": {
+      "min": 116.7,
+      "max": 225.4,
+      "ideal": 171.0,
+      "std": 13.7,
+      "n": 146
+    }
+  },
+  "chair_pose": {
+    "ang_left_elbow": {
+      "min": 56.9,
+      "max": 252.6,
+      "ideal": 154.8,
+      "std": 31.1,
+      "n": 110
+    },
+    "ang_right_elbow": {
+      "min": 40.3,
+      "max": 259.6,
+      "ideal": 149.9,
+      "std": 35.9,
+      "n": 110
+    },
+    "ang_left_shoulder": {
+      "min": 7.6,
+      "max": 268.3,
+      "ideal": 137.9,
+      "std": 44.1,
+      "n": 110
+    },
+    "ang_right_shoulder": {
+      "min": 7.7,
+      "max": 264.0,
+      "ideal": 135.9,
+      "std": 43.2,
+      "n": 110
+    },
+    "ang_left_hip": {
+      "min": 0,
+      "max": 214.8,
+      "ideal": 98.0,
+      "std": 38.7,
+      "n": 110
+    },
+    "ang_right_hip": {
+      "min": 0,
+      "max": 223.9,
+      "ideal": 97.9,
+      "std": 42.4,
+      "n": 110
+    },
+    "ang_left_knee": {
+      "min": 0,
+      "max": 207.4,
+      "ideal": 102.2,
+      "std": 34.1,
+      "n": 110
+    },
+    "ang_right_knee": {
+      "min": 0,
+      "max": 208.9,
+      "ideal": 95.4,
+      "std": 37.4,
+      "n": 110
+    }
+  },
+  "cobra_pose": {
+    "ang_left_elbow": {
+      "min": 94.6,
+      "max": 227.2,
+      "ideal": 160.9,
+      "std": 18.5,
+      "n": 130
+    },
+    "ang_right_elbow": {
+      "min": 73.7,
+      "max": 244.4,
+      "ideal": 159.0,
+      "std": 26.1,
+      "n": 130
+    },
+    "ang_left_shoulder": {
+      "min": 0,
+      "max": 77.4,
+      "ideal": 15.3,
+      "std": 16.8,
+      "n": 130
+    },
+    "ang_right_shoulder": {
+      "min": 0,
+      "max": 86.2,
+      "ideal": 16.6,
+      "std": 19.8,
+      "n": 130
+    },
+    "ang_left_hip": {
+      "min": 41.2,
+      "max": 190.8,
+      "ideal": 116.0,
+      "std": 21.9,
+      "n": 130
+    },
+    "ang_right_hip": {
+      "min": 37.9,
+      "max": 196.2,
+      "ideal": 117.0,
+      "std": 23.7,
+      "n": 130
+    },
+    "ang_left_knee": {
+      "min": 66.0,
+      "max": 244.3,
+      "ideal": 155.1,
+      "std": 27.7,
+      "n": 130
+    },
+    "ang_right_knee": {
+      "min": 56.8,
+      "max": 251.3,
+      "ideal": 154.0,
+      "std": 30.9,
+      "n": 130
+    }
+  },
+  "bridge_pose": {
+    "ang_left_elbow": {
+      "min": 76.1,
+      "max": 234.7,
+      "ideal": 155.4,
+      "std": 23.7,
+      "n": 140
+    },
+    "ang_right_elbow": {
+      "min": 79.2,
+      "max": 238.2,
+      "ideal": 158.7,
+      "std": 23.8,
+      "n": 140
+    },
+    "ang_left_shoulder": {
+      "min": 0,
+      "max": 142.6,
+      "ideal": 60.4,
+      "std": 24.9,
+      "n": 140
+    },
+    "ang_right_shoulder": {
+      "min": 0,
+      "max": 142.1,
+      "ideal": 60.4,
+      "std": 24.7,
+      "n": 140
+    },
+    "ang_left_hip": {
+      "min": 31.2,
+      "max": 263.0,
+      "ideal": 147.1,
+      "std": 38.4,
+      "n": 140
+    },
+    "ang_right_hip": {
+      "min": 51.2,
+      "max": 251.8,
+      "ideal": 151.5,
+      "std": 32.1,
+      "n": 140
+    },
+    "ang_left_knee": {
+      "min": 0,
+      "max": 158.0,
+      "ideal": 62.1,
+      "std": 30.4,
+      "n": 140
+    },
+    "ang_right_knee": {
+      "min": 0,
+      "max": 161.9,
+      "ideal": 60.3,
+      "std": 32.6,
+      "n": 140
+    }
+  },
+  "seated_forward_bend": {
+    "ang_left_elbow": {
+      "min": 8.4,
+      "max": 232.6,
+      "ideal": 120.5,
+      "std": 36.8,
+      "n": 81
+    },
+    "ang_right_elbow": {
+      "min": 22.4,
+      "max": 229.1,
+      "ideal": 125.7,
+      "std": 33.3,
+      "n": 81
+    },
+    "ang_left_shoulder": {
+      "min": 0,
+      "max": 170.8,
+      "ideal": 79.5,
+      "std": 28.5,
+      "n": 81
+    },
+    "ang_right_shoulder": {
+      "min": 0,
+      "max": 166.3,
+      "ideal": 81.2,
+      "std": 26.0,
+      "n": 81
+    },
+    "ang_left_hip": {
+      "min": 0,
+      "max": 149.0,
+      "ideal": 49.5,
+      "std": 31.8,
+      "n": 81
+    },
+    "ang_right_hip": {
+      "min": 0,
+      "max": 121.1,
+      "ideal": 44.9,
+      "std": 22.5,
+      "n": 81
+    },
+    "ang_left_knee": {
+      "min": 30.1,
+      "max": 273.2,
+      "ideal": 151.7,
+      "std": 40.6,
+      "n": 81
+    },
+    "ang_right_knee": {
+      "min": 33.3,
+      "max": 270.7,
+      "ideal": 152.0,
+      "std": 39.5,
+      "n": 81
+    }
+  },
+  "plank_pose": {
+    "ang_left_elbow": {
+      "min": 64.7,
+      "max": 259.2,
+      "ideal": 162.0,
+      "std": 30.9,
+      "n": 147
+    },
+    "ang_right_elbow": {
+      "min": 64.8,
+      "max": 257.3,
+      "ideal": 161.1,
+      "std": 30.5,
+      "n": 147
+    },
+    "ang_left_shoulder": {
+      "min": 0,
+      "max": 168.5,
+      "ideal": 79.4,
+      "std": 27.6,
+      "n": 147
+    },
+    "ang_right_shoulder": {
+      "min": 0,
+      "max": 164.7,
+      "ideal": 78.6,
+      "std": 26.4,
+      "n": 147
+    },
+    "ang_left_hip": {
+      "min": 62.4,
+      "max": 250.1,
+      "ideal": 156.3,
+      "std": 29.5,
+      "n": 147
+    },
+    "ang_right_hip": {
+      "min": 76.9,
+      "max": 238.7,
+      "ideal": 157.8,
+      "std": 24.4,
+      "n": 147
+    },
+    "ang_left_knee": {
+      "min": 78.1,
+      "max": 255.4,
+      "ideal": 166.8,
+      "std": 27.5,
+      "n": 147
+    },
+    "ang_right_knee": {
+      "min": 83.1,
+      "max": 251.9,
+      "ideal": 167.5,
+      "std": 25.8,
+      "n": 147
+    }
+  },
+  "childs_pose": {
+    "ang_left_elbow": {
+      "min": 47.5,
+      "max": 239.5,
+      "ideal": 143.5,
+      "std": 30.4,
+      "n": 115
+    },
+    "ang_right_elbow": {
+      "min": 52.4,
+      "max": 239.4,
+      "ideal": 145.9,
+      "std": 29.4,
+      "n": 115
+    },
+    "ang_left_shoulder": {
+      "min": 0,
+      "max": 248.2,
+      "ideal": 119.9,
+      "std": 43.3,
+      "n": 115
+    },
+    "ang_right_shoulder": {
+      "min": 0,
+      "max": 242.3,
+      "ideal": 115.2,
+      "std": 42.9,
+      "n": 115
+    },
+    "ang_left_hip": {
+      "min": 0,
+      "max": 97.7,
+      "ideal": 35.7,
+      "std": 16.8,
+      "n": 115
+    },
+    "ang_right_hip": {
+      "min": 0,
+      "max": 94.2,
+      "ideal": 33.9,
+      "std": 16.1,
+      "n": 115
+    },
+    "ang_left_knee": {
+      "min": 0,
+      "max": 132.2,
+      "ideal": 54.1,
+      "std": 23.2,
+      "n": 115
+    },
+    "ang_right_knee": {
+      "min": 0,
+      "max": 157.4,
+      "ideal": 60.9,
+      "std": 30.6,
+      "n": 115
+    }
+  },
+  "cat_cow": {
+    "ang_left_elbow": {
+      "min": 109.1,
+      "max": 234.5,
+      "ideal": 171.8,
+      "std": 17.1,
+      "n": 143
+    },
+    "ang_right_elbow": {
+      "min": 138.7,
+      "max": 208.6,
+      "ideal": 173.7,
+      "std": 6.0,
+      "n": 143
+    },
+    "ang_left_shoulder": {
+      "min": 14.5,
+      "max": 127.4,
+      "ideal": 70.9,
+      "std": 14.6,
+      "n": 143
+    },
+    "ang_right_shoulder": {
+      "min": 12.0,
+      "max": 132.7,
+      "ideal": 72.4,
+      "std": 16.1,
+      "n": 143
+    },
+    "ang_left_hip": {
+      "min": 44.1,
+      "max": 180.9,
+      "ideal": 112.5,
+      "std": 19.3,
+      "n": 143
+    },
+    "ang_right_hip": {
+      "min": 49.1,
+      "max": 171.7,
+      "ideal": 110.4,
+      "std": 16.5,
+      "n": 143
+    },
+    "ang_left_knee": {
+      "min": 27.2,
+      "max": 157.8,
+      "ideal": 92.5,
+      "std": 18.1,
+      "n": 143
+    },
+    "ang_right_knee": {
+      "min": 26.2,
+      "max": 154.1,
+      "ideal": 90.1,
+      "std": 17.6,
+      "n": 143
+    }
+  }
+}

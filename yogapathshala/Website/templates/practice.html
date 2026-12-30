@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Yoga Practice - YogaPathshala+</title>
+    <style>
+        .practice-container { max-width: 98%; margin: 20px auto; padding: 0 20px; }
+        .feedback-box { background: #dcfce7; color: #166534; padding: 20px; border-radius: 12px; margin-bottom: 15px; border: 1px solid #bbf7d0; text-align: center; }
+        .progress-info { display: flex; justify-content: space-between; background: #ffffff; padding: 15px 20px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 30px; }
+        .main-practice { display: grid; grid-template-columns: 3fr 1fr; gap: 30px; margin-bottom: 30px; }
+        .camera-section.card { width: 100%; padding: 20px; box-sizing: border-box; }
+        .widescreen-cam { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; border: 2px solid #e2e8f0; background: #0f172a; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .pose-image img { width: 100%; border-radius: 12px; border: 1px solid #e2e8f0; }
+        .pose-indicator { margin-top: 15px; padding: 10px; border-radius: 8px; font-weight: 600; background: #f1f5f9; border: 1px solid #e2e8f0; }
+        .pose-indicator.correct { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+        .pose-indicator.incorrect { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+        .controls { text-align: center; margin-bottom: 30px; }
+        .btn { padding: 12px 28px; font-size: 16px; border-radius: 30px; border: none; cursor: pointer; margin: 0 8px; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-primary { background: #22c55e; color: white; }
+        .btn-secondary { background: #64748b; color: white; }
+        .btn-warning { background: #f59e0b; color: white; }
+        .session-stats { display: flex; justify-content: space-around; }
+        .stat-label { font-weight: 600; color: #64748b; font-size: 14px; }
+        .stat-value { font-size: 24px; font-weight: 700; color: #0f172a; display: block; }
+        .status-indicator { margin-top: 8px; font-size: 13px; color: #64748b; }
+
+        /* Score ring */
+        .score-ring { text-align: center; margin: 12px 0; }
+        .score-number { font-size: 42px; font-weight: 700; }
+        .score-green  { color: #22c55e; }
+        .score-yellow { color: #eab308; }
+        .score-red    { color: #ef4444; }
+
+        /* Correction box */
+        .correction-box { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; padding: 12px 16px; margin-top: 12px; font-size: 13px; color: #9a3412; }
+        .correction-box strong { display: block; margin-bottom: 4px; }
+
+        /* Recommend card */
+        .recommend-card { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px 16px; margin-top: 12px; font-size: 13px; color: #1e40af; display: none; }
+
+        .camera-tip { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 8px 14px; font-size: 12px; color: #0369a1; margin-bottom: 10px; }
+
+        @media (max-width: 1000px) { .main-practice { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="page-background">
+<nav>
+    <div class="logo">🧘 YogaPathshala+</div>
+    <ul>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="practice-container">
+
+    <div class="feedback-section">
+        <div id="feedback" class="feedback-box">
+            <h3>Get Ready!</h3>
+            <p>Position yourself in front of the camera and press Start</p>
+        </div>
+        <div class="progress-info">
+            <span id="current-pose" style="font-weight:600;">
+                Pose: {{ display_name }}
+            </span>
+            <span id="timer" style="color:#64748b;">Hold for 5 seconds</span>
+        </div>
+    </div>
+
+    <div class="main-practice">
+        <div class="camera-section card">
+            <div class="camera-tip">
+                💡 Tip: Position camera slightly to the side (not directly front-on) for best detection
+            </div>
+            <video id="video" autoplay playsinline style="display:none;"></video>
+            <canvas id="canvas" style="display:none;"></canvas>
+            <img id="output-img"
+                 src="https://dummyimage.com/1280x720/0f172a/22c55e&text=Camera+Starting..."
+                 alt="Camera feed"
+                 class="widescreen-cam">
+            <div id="camera-status" class="status-indicator">🔴 Camera Off</div>
+
+            <!-- Score display -->
+            <div class="score-ring" id="score-section" style="display:none;">
+                <div id="score-number" class="score-number score-green">--</div>
+                <div style="font-size:13px; color:#64748b;">Pose Score</div>
+            </div>
+
+            <!-- Correction message -->
+            <div id="correction-box" class="correction-box" style="display:none;">
+                <strong>💡 Correction</strong>
+                <span id="correction-text"></span>
+            </div>
+
+            <!-- Recommended pose -->
+            <div id="recommend-card" class="recommend-card">
+                💪 Struggling? Try practising
+                <strong id="recommend-name"></strong> first —
+                <a id="recommend-link" href="#">Go practice it</a>
+            </div>
+        </div>
+
+        <div class="pose-section card">
+            <h3>Target: <span id="pose-name">{{ display_name }}</span></h3>
+            <div class="pose-image">
+                <img id="pose-img"
+                     src="/static/images/{{ pose_name }}.jpg"
+                     alt="{{ display_name }}"
+                     onerror="this.onerror=null; this.src='https://dummyimage.com/400x400/0f172a/22c55e&text={{ display_name }}'">
+            </div>
+            <div id="pose-status" class="pose-indicator">⏳ Ready</div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="start-btn" class="btn btn-primary">▶ Start Practice</button>
+        <button id="stop-btn" class="btn btn-secondary" disabled>⏹ Finish Session</button>
+    </div>
+
+    <div class="session-stats card">
+        <div class="stat-item">
+            <span class="stat-label">Score</span>
+            <span id="accuracy" class="stat-value">--</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-label">Status</span>
+            <span id="status-text" class="stat-value" style="font-size:16px;">Waiting</span>
+        </div>
+    </div>
+</div>
+
+<script>
+// ── Variables ────────────────────────────────────────────────
+let video, canvas, ctx;
+let mediaStream    = null;
+let isPracticing   = false;
+let detectionLoop  = null;
+let holdTimer      = null;
+let holdStartTime  = null;
+let lastScore      = 0;
+let lastCorrections = [];
+let lastRecommend  = null;
+
+const TARGET_POSE  = "{{ pose_name }}";
+const DISPLAY_NAME = "{{ display_name }}";
+
+// ── Camera init ──────────────────────────────────────────────
+async function initCamera() {
+    try {
+        if (mediaStream) {
+            mediaStream.getTracks().forEach(t => t.stop());
+            mediaStream = null;
+        }
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: "user" }
+        });
+        mediaStream    = stream;
+        video.srcObject = stream;
+
+        return new Promise((resolve, reject) => {
+            const timeout = setTimeout(() => reject(new Error("Camera timeout")), 10000);
+            video.onloadedmetadata = () => {
+                clearTimeout(timeout);
+                video.play().catch(reject);
+                document.getElementById('camera-status').textContent = '🟢 Camera Active';
+                resolve(true);
+            };
+            video.onerror = reject;
+        });
+    } catch (err) {
+        setFeedback('❌ Camera Error', err.message, 'error');
+        document.getElementById('camera-status').textContent = '🔴 Camera Error';
+        return false;
+    }
+}
+
+// ── Start practice ───────────────────────────────────────────
+async function startPractice() {
+    setFeedback('📷 Starting Camera...', 'Please allow camera access', 'neutral');
+    document.getElementById('start-btn').disabled = true;
+
+    const ok = await initCamera();
+    if (!ok) {
+        document.getElementById('start-btn').disabled = false;
+        return;
+    }
+
+    isPracticing = true;
+    document.getElementById('stop-btn').disabled  = false;
+    document.getElementById('score-section').style.display = 'block';
+
+    setTimeout(runDetection, 800);
+    requestAnimationFrame(showLivePreview);
+}
+
+// ── Main detection loop ──────────────────────────────────────
+// Show live camera preview immediately
+function showLivePreview() {
+    if (!isPracticing || !video || video.readyState !== 4) return;
+    const previewCanvas = document.createElement('canvas');
+    previewCanvas.width  = 640;
+    previewCanvas.height = 480;
+    previewCanvas.getContext('2d').drawImage(video, 0, 0, 640, 480);
+    document.getElementById('output-img').src = previewCanvas.toDataURL('image/jpeg', 0.8);
+    if (isPracticing) requestAnimationFrame(showLivePreview);
+}
+
+async function runDetection() {
+    if (!isPracticing) return;
+
+    if (!video || video.readyState !== 4) {
+        detectionLoop = setTimeout(runDetection, 200);
+        return;
+    }
+
+    try {
+        canvas.width  = 640;
+        canvas.height = 480;
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const imageData = canvas.toDataURL('image/jpeg', 0.7);
+
+        const response = await fetch('/detect_pose', {
+            method:  'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body:    JSON.stringify({
+                image:       imageData,
+                target_pose: TARGET_POSE
+            })
+        });
+
+        if (!isPracticing) return;
+        const result = await response.json();
+
+        if (result.error) {
+            console.error('Backend error:', result.error);
+            detectionLoop = setTimeout(runDetection, 1000);
+            return;
+        }
+
+        // Update camera feed
+        if (result.annotated_image) {
+            document.getElementById('output-img').src = result.annotated_image;
+        }
+
+        handleResult(result);
+
+    } catch (err) {
+        console.error('Detection error:', err);
+        if (isPracticing) detectionLoop = setTimeout(runDetection, 1000);
+    }
+
+    // Next frame in 300ms — balances responsiveness and server load
+    detectionLoop = setTimeout(runDetection, 300);
+}
+
+// ── Handle detection result ──────────────────────────────────
+function handleResult(result) {
+    const score  = result.score  || 0;
+    const status = result.status || 'no_pose';
+    lastScore    = score;
+
+    // Update score display
+    const scoreEl = document.getElementById('score-number');
+    scoreEl.textContent = Math.round(score) + '%';
+    scoreEl.className   = 'score-number ' +
+        (score >= 80 ? 'score-green' : score >= 50 ? 'score-yellow' : 'score-red');
+
+    document.getElementById('accuracy').textContent = Math.round(score) + '%';
+
+    // Status handling
+    if (status === 'no_pose') {
+        setFeedback('👀 No Pose Detected', 'Step into the camera frame', 'neutral');
+        document.getElementById('status-text').textContent = 'No pose';
+        clearHoldTimer();
+
+    } else if (status === 'stabilising') {
+        setFeedback('⏳ Stabilising...', 'Hold your pose steady', 'neutral');
+        document.getElementById('status-text').textContent = 'Stabilising';
+
+    } else if (status === 'wrong_pose') {
+        setFeedback('❌ Wrong Pose',
+            `Detected: ${result.pose || 'unknown'}. Try ${DISPLAY_NAME}`,
+            'error');
+        document.getElementById('status-text').textContent = 'Wrong pose';
+        clearHoldTimer();
+
+    } else if (status === 'pass') {
+        setFeedback('✅ Great Form!',
+            `${DISPLAY_NAME} — Score: ${Math.round(score)}%`,
+            'success');
+        document.getElementById('status-text').textContent = 'Correct!';
+        document.getElementById('pose-status').innerHTML  = '✅ Correct';
+        document.getElementById('pose-status').className  = 'pose-indicator correct';
+        startHoldTimer();
+
+    } else if (status === 'fail') {
+        const topCorrection = result.corrections && result.corrections[0];
+        const msg = topCorrection ? topCorrection.angle_hint : 'Adjust your form';
+        setFeedback('⚠️ Almost There', msg, 'warning');
+        document.getElementById('status-text').textContent = 'Adjusting';
+        document.getElementById('pose-status').innerHTML  = '⚠️ Adjust';
+        document.getElementById('pose-status').className  = 'pose-indicator incorrect';
+        clearHoldTimer();
+    }
+
+    // Show corrections
+    showCorrections(result.corrections);
+
+    // Show recommendation
+    showRecommendation(result.recommend_pose, result.recommend_display, score);
+}
+
+// ── Hold timer ───────────────────────────────────────────────
+function startHoldTimer() {
+    if (holdTimer) return;
+    holdStartTime = Date.now();
+    holdTimer = setInterval(() => {
+        const elapsed   = Math.floor((Date.now() - holdStartTime) / 1000);
+        const remaining = Math.max(0, 5 - elapsed);
+        document.getElementById('timer').textContent =
+            remaining > 0 ? `Hold for ${remaining}s` : 'Perfect hold!';
+        if (remaining === 0) {
+            clearInterval(holdTimer);
+            holdTimer = null;
+            poseCompleted();
+        }
+    }, 100);
+}
+
+function clearHoldTimer() {
+    if (holdTimer) { clearInterval(holdTimer); holdTimer = null; }
+    document.getElementById('timer').textContent = 'Hold for 5 seconds';
+}
+
+// ── Pose completed ───────────────────────────────────────────
+function poseCompleted() {
+    setFeedback('🎉 Pose Mastered!',
+        `You held ${DISPLAY_NAME} perfectly for 5 seconds!`, 'success');
+    setTimeout(() => endSession(true), 2000);
+}
+
+// ── End session ──────────────────────────────────────────────
+async function endSession(completed = false) {
+    isPracticing = false;
+
+    if (detectionLoop) { clearTimeout(detectionLoop); detectionLoop = null; }
+    clearHoldTimer();
+
+    if (mediaStream) {
+        mediaStream.getTracks().forEach(t => t.stop());
+        mediaStream = null;
+    }
+
+    document.getElementById('start-btn').disabled = false;
+    document.getElementById('stop-btn').disabled  = true;
+    document.getElementById('camera-status').textContent = '🔴 Camera Off';
+
+    // Send session to backend
+    try {
+        const response = await fetch('/end_session', {
+            method:  'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body:    JSON.stringify({
+                pose_name:        TARGET_POSE,
+                score:            lastScore,
+                corrections:      lastCorrections,
+                recommended_pose: lastRecommend,
+                level:            'intermediate',
+                streak:           completed ? 1 : 0
+            })
+        });
+        const data = await response.json();
+
+        if (data.newly_mastered) {
+            setFeedback('🏆 Pose Mastered!',
+                `You have mastered ${DISPLAY_NAME}!`, 'success');
+        }
+
+        // Redirect to session report
+        setTimeout(() => {
+            window.location.href = `/session_report?pose=${TARGET_POSE}`;
+        }, 2000);
+
+    } catch (err) {
+        console.error('End session error:', err);
+        window.location.href = '/dashboard';
+    }
+}
+
+// ── UI helpers ───────────────────────────────────────────────
+function setFeedback(title, msg, type) {
+    const el = document.getElementById('feedback');
+    const colors = {
+        success: { bg: '#dcfce7', color: '#166534', border: '#bbf7d0' },
+        error:   { bg: '#fee2e2', color: '#991b1b', border: '#fecaca' },
+        warning: { bg: '#fff7ed', color: '#9a3412', border: '#fed7aa' },
+        neutral: { bg: '#f0f9ff', color: '#0369a1', border: '#bae6fd' }
+    };
+    const c = colors[type] || colors.neutral;
+    el.style.background   = c.bg;
+    el.style.color        = c.color;
+    el.style.borderColor  = c.border;
+    el.innerHTML = `<h3>${title}</h3><p>${msg}</p>`;
+}
+
+function showCorrections(corrections) {
+    const box  = document.getElementById('correction-box');
+    const text = document.getElementById('correction-text');
+
+    if (corrections && corrections.length > 0) {
+        lastCorrections = corrections;
+        const top = corrections[0];
+        text.textContent = top.coach_tip || top.angle_hint || '';
+        box.style.display = 'block';
+    } else {
+        box.style.display = 'none';
+    }
+}
+
+function showRecommendation(pose, display, score) {
+    const card = document.getElementById('recommend-card');
+    const name = document.getElementById('recommend-name');
+    const link = document.getElementById('recommend-link');
+
+    if (pose && display && score < 50) {
+        lastRecommend = pose;
+        name.textContent  = display;
+        link.href = `/practice/${pose}`;
+        card.style.display = 'block';
+    } else {
+        card.style.display = 'none';
+    }
+}
+
+// ── Init ─────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+    video  = document.getElementById('video');
+    canvas = document.getElementById('canvas');
+    ctx    = canvas.getContext('2d');
+
+    document.getElementById('start-btn').addEventListener('click', startPractice);
+    document.getElementById('stop-btn').addEventListener('click', () => endSession(false));
+});
+</script>
+</body>
+</html>
